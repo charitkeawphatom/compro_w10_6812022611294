@@ -1,0 +1,39 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {    
+    char name1[30], name2[30];  
+
+    printf("Enter name of customer 1: ");   
+    fgets(name1, sizeof(name1), stdin); 
+    name1[strcspn(name1, "\n")] = 0;   
+
+    printf("Enter name of customer 2: ");   
+    fgets(name2, sizeof(name2), stdin); 
+    name2[strcspn(name2, "\n")] = 0;    
+
+    if(strcmp(name1, name2) == 0) {  
+        printf("Both of your names are the same, which is %s.\n", name1);   
+        printf("The length of the name is %u characters.\n", strlen(name1));    
+}   
+    else {  // ถ้าค่าตัวแปร name1 ไม่เท่ากับ name2
+        printf("Customer 1: %s (%u characters)\n", name1, strlen(name1));   
+        printf("Customer 2: %s (%u characters)\n", name2, strlen(name2));   
+}
+    return 0;   
+}
+
+    // ประกาศตัวแปร name1, name2 เป็น array ขนาด 30 ตัวอักษร
+    // แสดงผลข้อความ Enter name of customer 1:
+    // ใส่ค่าตัวแปร name1
+    // ลบ newline character ออกจาก string       
+    // แสดงผลข้อความ Enter name of customer 2:
+    // ใส่ค่าตัวแปร name2
+    // ลบ newline character ออกจาก string
+    // ถ้าค่าตัวแปร name1 เท่ากับ name2
+    // แสดงผลข้อความ Both of your names are the same, which is ...
+    // แสดงผลข้อความ The length of the name is ... characters.
+    // ถ้าค่าตัวแปร name1 ไม่เท่ากับ name2
+    // แสดงผลข้อความ Customer 1: ... (... characters)
+    // แสดงผลข้อความ Customer 2: ... (... characters)
+    // คืนค่า 0
